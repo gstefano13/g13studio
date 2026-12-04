@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meu Cérebro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#0b0b0c;--tf:#0abab5;--line:#e9ecec;--mut:#6b7373;--r:12px}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding:20px}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:860px;margin:0 auto;display:grid;gap:14px}
+.hide{display:none!important}
+.top{background:var(--ink);color:#fff;border-radius:var(--r);padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top h1{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.top h1 b{color:var(--tf)}
+.top .dt{font-size:13px;color:#b8c0c0;text-align:right;text-transform:capitalize}
+.top button{background:transparent;border:1.5px solid #3a3f3f;color:#fff;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.st{border-radius:var(--r);padding:18px 20px;border:1.5px solid var(--line)}
+.st small{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:6px}
+.st strong{font-size:34px;font-weight:800;letter-spacing:-.03em}
+.st.a{background:var(--tf);border-color:var(--tf)}
+.st.a small{color:#06403e}
+.st.b{background:var(--ink);border-color:var(--ink);color:#fff}
+.st.b small{color:#b8c0c0}
+.add,.login{border:1.5px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:10px}
+.login{max-width:420px;margin:60px auto 0;padding:24px;width:100%}
+.login h2{font-size:20px;font-weight:800}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input[type=text],input[type=email],input[type=password]{flex:1;min-width:200px;border:1.5px solid var(--line);border-radius:9px;padding:14px 16px;outline:none;background:#fff}
+input:focus{border-color:var(--tf)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.p.on{background:var(--tf);border-color:var(--tf);color:var(--ink)}
+.btn{background:var(--tf);color:var(--ink);border:0;border-radius:9px;padding:14px 22px;font-weight:800;cursor:pointer}
+.btn:hover{filter:brightness(.95)}
+.sep{width:1px;height:20px;background:var(--line);margin:0 4px}
+.tabs{display:flex;gap:8px}
+.tab{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:9px 18px;font-weight:700;font-size:14px;cursor:pointer}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.list{display:grid;gap:10px}
+.task{display:flex;align-items:center;gap:14px;border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}
+.task:hover{border-color:var(--ink)}
+.ck{width:26px;height:26px;border-radius:6px;border:2px solid var(--ink);background:#fff;cursor:pointer;flex:none;display:grid;place-items:center;padding:0}
+.task.done .ck{background:var(--tf);border-color:var(--tf)}
+.ck svg{width:16px;height:16px;opacity:0}
+.task.done .ck svg{opacity:1}
+.tt{flex:1;font-weight:600;word-break:break-word}
+.task.done .tt{text-decoration:line-through;color:var(--mut)}
+.tag{font-size:11px;font-weight:800;border-radius:6px;padding:4px 10px;background:var(--line);white-space:nowrap}
+.tag.hot{background:var(--tf)}
+.tag.hojetag{background:var(--ink);color:#fff}
+.del{border:0;background:transparent;color:var(--mut);cursor:pointer;font-size:20px;line-height:1;padding:4px 8px;border-radius:6px}
+.del:hover{background:var(--ink);color:#fff}
+.empty{border:1.5px dashed var(--line);border-radius:var(--r);padding:34px;text-align:center;color:var(--mut);font-weight:600}
+.note{font-size:12px;color:var(--mut);text-align:center}
+.err{color:#b00020;font-size:13px;font-weight:600}
+@media (max-width:560px){.stats{grid-template-columns:1fr 1fr 1fr}.st strong{font-size:26px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section class="login hide" id="login">
+  <h2>Meu <span style="color:var(--tf)">Cérebro</span></h2>
+  <input type="email" id="email" placeholder="E-mail" autocomplete="email">
+  <input type="password" id="senha" placeholder="Senha" autocomplete="current-password">
+  <button class="btn" id="entrar">Entrar</button>
+  <button class="chip" id="cadastrar">Criar conta</button>
+  <div class="err" id="loginErr"></div>
+</section>
+
+<div id="app" class="hide" style="display:grid;gap:14px">
+  <header class="top">
+    <h1>Meu <b>Cérebro</b></h1>
+    <div style="text-align:right"><div class="dt" id="dt"></div><button id="sair">Sair</button></div>
+  </header>
+
+  <section class="stats">
+    <div class="st a"><small>Para hoje</small><strong id="sHoje">0</strong></div>
+    <div class="st b"><small>Em aberto</small><strong id="sAberto">0</strong></div>
+    <div class="st"><small>Feitas</small><strong id="sFeitas">0</strong></div>
+  </section>
+
+  <section class="add">
+    <div class="row">
+      <input type="text" id="novo" placeholder="Nova demanda… (Enter para adicionar)" autocomplete="off">
+      <button class="btn" id="addBtn">Adicionar</button>
+    </div>
+    <div class="chips">
+      <button class="chip on" data-when="hoje">Hoje</button>
+      <button class="chip" data-when="amanha">Amanhã</button>
+      <button class="chip" data-when="depois">Sem data</button>
+      <span class="sep"></span>
+      <button class="chip p" id="prioBtn">Prioridade</button>
+    </div>
+  </section>
+
+  <section style="display:grid;gap:12px">
+    <div class="tabs">
+      <button class="tab on" data-v="hoje">Hoje</button>
+      <button class="tab" data-v="todas">Todas</button>
+      <button class="tab" data-v="feitas">Feitas</button>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="note" id="note"></div>
+  </section>
+</div>
+
+</div>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+// Chave publica (publishable): a seguranca vem do RLS no banco.
+const sb = createClient(
+  "https://obhrxutnpgknvuqqlfvb.supabase.co",
+  "sb_publishable_NcsSb-8kpIf0ZnUOxMMhKg_1ck11vdd"
+);
+
+const $ = (i) => document.getElementById(i);
+const CK = '<svg viewBox="0 0 24 24" fill="none" stroke="#0b0b0c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+let tasks = [], view = "hoje", when = "hoje", prio = false, chan = null;
+
+const dayStr = (off) => {
+  const d = new Date(); d.setDate(d.getDate() + off);
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+};
+$("dt").textContent = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+const isToday = (t) => !t.feita && t.data && t.data <= dayStr(0);
+
+function render() {
+  $("sHoje").textContent = tasks.filter(isToday).length;
+  $("sAberto").textContent = tasks.filter((t) => !t.feita).length;
+  $("sFeitas").textContent = tasks.filter((t) => t.feita).length;
+  const shown = tasks.filter((t) => view === "hoje" ? isToday(t) : view === "feitas" ? t.feita : !t.feita)
+    .sort((a, b) => (b.prioridade - a.prioridade) || (a.criada_em < b.criada_em ? -1 : 1));
+  const L = $("list"); L.textContent = "";
+  if (!shown.length) {
+    const e = document.createElement("div"); e.className = "empty";
+    e.textContent = view === "hoje" ? "Nada para hoje. Adicione acima ou mande no WhatsApp." : view === "feitas" ? "Nenhuma demanda concluída ainda." : "Nenhuma demanda em aberto.";
+    L.appendChild(e);
+  }
+  shown.forEach((t) => {
+    const r = document.createElement("div"); r.className = "task" + (t.feita ? " done" : "");
+    const c = document.createElement("button"); c.className = "ck"; c.setAttribute("aria-label", "Concluir"); c.innerHTML = CK;
+    c.onclick = () => patch(t.id, { feita: !t.feita });
+    const x = document.createElement("div"); x.className = "tt"; x.textContent = t.titulo;
+    r.append(c, x);
+    const tag = (cls, txt) => { const s = document.createElement("span"); s.className = "tag " + cls; s.textContent = txt; r.appendChild(s); };
+    if (t.origem === "whatsapp") tag("", "WhatsApp");
+    if (t.prioridade) tag("hot", "Prioridade");
+    if (!t.feita) {
+      if (t.data === dayStr(0)) tag("hojetag", "Hoje");
+      else if (t.data === dayStr(1)) tag("", "Amanhã");
+      else if (t.data && t.data < dayStr(0)) tag("hot", "Atrasada");
+      else tag("", "Sem data");
+    }
+    const b = document.createElement("button"); b.className = "del"; b.setAttribute("aria-label", "Excluir"); b.textContent = "×";
+    b.onclick = () => remove(t.id);
+    r.appendChild(b); L.appendChild(r);
+  });
+}
+
+async function load() {
+  const { data, error } = await sb.from("cerebro_demandas").select("*").order("criada_em");
+  if (error) { $("note").textContent = "Erro ao ler: " + error.message; return; }
+  tasks = data; $("note").textContent = ""; render();
+}
+async function patch(id, f) {
+  tasks = tasks.map((t) => t.id === id ? { ...t, ...f } : t); render();
+  const { error } = await sb.from("cerebro_demandas").update(f).eq("id", id);
+  if (error) { $("note").textContent = "Erro ao salvar: " + error.message; load(); }
+}
+async function remove(id) {
+  tasks = tasks.filter((t) => t.id !== id); render();
+  const { error } = await sb.from("cerebro_demandas").delete().eq("id", id);
+  if (error) { $("note").textContent = "Erro ao excluir: " + error.message; load(); }
+}
+async function add() {
+  const v = $("novo").value.trim(); if (!v) return;
+  const data = when === "hoje" ? dayStr(0) : when === "amanha" ? dayStr(1) : null;
+  $("novo").value = "";
+  const { error } = await sb.from("cerebro_demandas").insert({ titulo: v, prioridade: prio, data, origem: "app" });
+  if (error) { $("note").textContent = "Erro ao adicionar: " + error.message; return; }
+  load();
+}
+
+$("addBtn").onclick = add;
+$("novo").addEventListener("keydown", (e) => { if (e.key === "Enter") add(); });
+document.querySelectorAll(".chip[data-when]").forEach((b) => b.onclick = () => {
+  when = b.dataset.when; document.querySelectorAll(".chip[data-when]").forEach((x) => x.classList.toggle("on", x === b));
+});
+$("prioBtn").onclick = function () { prio = !prio; this.classList.toggle("on", prio); };
+document.querySelectorAll(".tab").forEach((b) => b.onclick = () => {
+  view = b.dataset.v; document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x === b)); render();
+});
+
+// Login
+async function auth(modo) {
+  $("loginErr").textContent = "";
+  const email = $("email").value.trim(), password = $("senha").value;
+  if (!email || !password) { $("loginErr").textContent = "Preencha e-mail e senha."; return; }
+  const { data, error } = modo === "up" ? await sb.auth.signUp({ email, password }) : await sb.auth.signInWithPassword({ email, password });
+  if (error) { $("loginErr").textContent = error.message; return; }
+  if (modo === "up" && !data.session) $("loginErr").textContent = "Conta criada. Confirme pelo e-mail e depois entre.";
+}
+$("entrar").onclick = () => auth("in");
+$("cadastrar").onclick = () => auth("up");
+$("senha").addEventListener("keydown", (e) => { if (e.key === "Enter") auth("in"); });
+$("sair").onclick = () => sb.auth.signOut();
+
+function mostrar(session) {
+  $("login").classList.toggle("hide", !!session);
+  $("app").classList.toggle("hide", !session);
+  if (chan) { sb.removeChannel(chan); chan = null; }
+  if (session) {
+    load();
+    chan = sb.channel("demandas").on("postgres_changes", { event: "*", schema: "public", table: "cerebro_demandas" }, load).subscribe();
+  } else { tasks = []; }
+}
+sb.auth.onAuthStateChange((_e, session) => mostrar(session));
+sb.auth.getSession().then(({ data }) => mostrar(data.session));
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("app").classList.contains("hide")) load(); });
+</script>
+</body>
+</html>
