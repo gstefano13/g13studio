@@ -153,7 +153,7 @@ function render() {
     const x = document.createElement("div"); x.className = "tt"; x.textContent = t.titulo;
     r.append(c, x);
     const tag = (cls, txt) => { const s = document.createElement("span"); s.className = "tag " + cls; s.textContent = txt; r.appendChild(s); };
-    if (t.origem === "whatsapp") tag("", "WhatsApp");
+    if (t.origem && t.origem !== "app") tag("", "Mensagem");
     if (t.prioridade) tag("hot", "Prioridade");
     if (!t.feita) {
       if (t.data === dayStr(0)) tag("hojetag", "Hoje");
