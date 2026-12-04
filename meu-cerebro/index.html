@@ -120,7 +120,8 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 // Chave publica (publishable): a seguranca vem do RLS no banco.
 const sb = createClient(
   "https://obhrxutnpgknvuqqlfvb.supabase.co",
-  "sb_publishable_NcsSb-8kpIf0ZnUOxMMhKg_1ck11vdd"
+  "sb_publishable_NcsSb-8kpIf0ZnUOxMMhKg_1ck11vdd",
+  { auth: { storageKey: "meu-cerebro-auth" } } // chave propria: nao mistura com outros sites em github.io
 );
 
 const $ = (i) => document.getElementById(i);
