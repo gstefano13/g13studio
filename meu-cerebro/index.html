@@ -68,10 +68,9 @@ input:focus{border-color:var(--tf)}
 
 <section class="login hide" id="login">
   <h2>Meu <span style="color:var(--tf)">Cérebro</span></h2>
-  <input type="email" id="email" placeholder="E-mail" autocomplete="email">
+  <input type="text" id="email" placeholder="Usuário" autocomplete="username" autocapitalize="none">
   <input type="password" id="senha" placeholder="Senha" autocomplete="current-password">
   <button class="btn" id="entrar">Entrar</button>
-  <button class="chip" id="cadastrar">Criar conta</button>
   <div class="err" id="loginErr"></div>
 </section>
 
@@ -203,17 +202,16 @@ document.querySelectorAll(".tab").forEach((b) => b.onclick = () => {
 });
 
 // Login
-async function auth(modo) {
+async function entrar() {
   $("loginErr").textContent = "";
-  const email = $("email").value.trim(), password = $("senha").value;
-  if (!email || !password) { $("loginErr").textContent = "Preencha e-mail e senha."; return; }
-  const { data, error } = modo === "up" ? await sb.auth.signUp({ email, password }) : await sb.auth.signInWithPassword({ email, password });
-  if (error) { $("loginErr").textContent = error.message; return; }
-  if (modo === "up" && !data.session) $("loginErr").textContent = "Conta criada. Confirme pelo e-mail e depois entre.";
+  let email = $("email").value.trim().toLowerCase(); const password = $("senha").value;
+  if (!email || !password) { $("loginErr").textContent = "Preencha usuário e senha."; return; }
+  if (!email.includes("@")) email += "@meucerebro.app"; // usuario simples vira e-mail interno
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) $("loginErr").textContent = "Usuário ou senha incorretos.";
 }
-$("entrar").onclick = () => auth("in");
-$("cadastrar").onclick = () => auth("up");
-$("senha").addEventListener("keydown", (e) => { if (e.key === "Enter") auth("in"); });
+$("entrar").onclick = entrar;
+$("senha").addEventListener("keydown", (e) => { if (e.key === "Enter") entrar(); });
 $("sair").onclick = () => sb.auth.signOut();
 
 function mostrar(session) {
